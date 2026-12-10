@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Center Safety & Security Gear Guides | TownMingle</title>
+<meta name="description" content="What electricians, construction crews, technicians and security staff need on Virginia data center sites, and which safety standards to look for.">
+<meta property="og:title" content="Data Center Safety & Security Gear Guides | TownMingle">
+<meta property="og:description" content="What electricians, construction crews, technicians and security staff need on Virginia data center sites, and which safety standards to look for.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="gear">
+<main class="wrap">
+
+<section style="padding-top:34px">
+  <span class="eyebrow">Safety &amp; security gear</span>
+  <h1 style="font-size:clamp(36px,4.4vw,56px)">Gear up for the data center job site</h1>
+  <p class="muted" style="max-width:720px;margin-top:10px">Shopping guides by trade, with the standards to check before you buy.</p>
+</section>
+<div class="notice"><b>Read this first.</b> These guides help you shop. They are not safety training or compliance advice. Your employer's safety plan, site rules, and the <a class="link" href="https://www.osha.gov/" target="_blank" rel="noopener">OSHA</a> and <a class="link" href="https://www.nfpa.org/codes-and-standards/nfpa-70e-standard-development/70e" target="_blank" rel="noopener">NFPA 70E</a> requirements always come first. Some links earn TownMingle a commission at no cost to you.</div>
+<div class="chips" id="roles"></div>
+<div class="grid" id="gear"></div>
+<section>
+  <div class="band warm"><div class="two">
+    <div><span class="eyebrow">For suppliers</span><h2>Sell gear to corridor crews?</h2><p>Sponsor this gear guide or a single category, or feature your store or rental yard in the directory.</p></div>
+    <div><a class="btn" href="/advertise.html">Sponsor the gear guide</a></div>
+  </div></div>
+</section>
+
+</main>
+<script src="/assets/config.js"></script>
+<script src="/data/data.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+
+function gearCard(g){return `<article class="card">
+  <span class="eyebrow">${TM.esc(g.who)}</span>
+  <h3>${TM.esc(g.title)}</h3>
+  <div class="meta">What to look for</div>
+  <ul>${g.look.map(l=>`<li>${TM.esc(l)}</li>`).join('')}</ul>
+  <a class="btn green sm" href="${TM.amazon(g.q)}" target="_blank" rel="noopener sponsored">Shop options on Amazon ↗</a>
+</article>`}
+
+const G=window.TM_GEAR;const roles=['All',...new Set(G.map(g=>g.role))];let r='All';
+const draw=()=>{document.getElementById('roles').innerHTML=roles.map(x=>`<button class="chip${x===r?' on':''}" data-r="${x}">${x}</button>`).join('');
+  document.getElementById('gear').innerHTML=G.filter(g=>r==='All'||g.role===r).map(gearCard).join('')};
+document.getElementById('roles').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){r=b.dataset.r;draw()}});
+const h=decodeURIComponent(location.hash.slice(1));if(roles.includes(h))r=h;draw();
+
+</script>
+</body>
+</html>

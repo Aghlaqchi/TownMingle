@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertise to Virginia Data Center Crews & Businesses | TownMingle</title>
+<meta name="description" content="Featured listings, job posts, section sponsorships and newsletter ads that reach the workers, contractors and neighbors of Virginia’s data center corridor.">
+<meta property="og:title" content="Advertise to Virginia Data Center Crews & Businesses | TownMingle">
+<meta property="og:description" content="Featured listings, job posts, section sponsorships and newsletter ads that reach the workers, contractors and neighbors of Virginia’s data center corridor.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="advertise">
+<main class="wrap">
+
+<section style="padding-top:34px">
+  <span class="eyebrow">Advertise &amp; sponsor</span>
+  <h1 style="font-size:clamp(36px,4.4vw,56px)">Reach the people building Virginia's data centers.</h1>
+  <p class="muted" style="max-width:740px;margin-top:10px">Electricians, technicians, security staff, project managers, and the subcontractors and neighbors around every site. Founding-member prices are locked in for early partners.</p>
+</section>
+<div class="grid">
+  <div class="card price"><span class="eyebrow">Directory</span><h3>Featured listing</h3><div class="amt"><span data-price="featuredListing"></span><small>/month</small></div><ul><li>Featured badge and top placement</li><li>Logo, photos, description</li><li>Monthly mention in the alerts email</li></ul><button class="btn" data-buy="featuredListing" data-label="Featured directory listing">Start featured listing</button></div>
+  <div class="card price best"><span class="eyebrow">Hiring</span><h3>Job posts</h3><div class="amt"><span data-price="jobPost"></span><small>/post</small></div><ul><li>Live for 30 days</li><li>Shared in the weekly alerts email</li><li>5-post pack: <b data-price="jobPack"></b></li></ul><a class="btn" href="/jobs.html#post">Post a job</a></div>
+  <div class="card price"><span class="eyebrow">Brand</span><h3>Section sponsor</h3><div class="amt"><span data-price="sectionSponsor"></span><small>/month</small></div><ul><li>"Presented by" on the Project Tracker, a gear guide or a town guide</li><li>One sponsor per section</li><li>Clearly labeled as sponsored</li></ul><button class="btn green" data-buy="sectionSponsor" data-label="Section sponsorship">Sponsor a section</button></div>
+  <div class="card price"><span class="eyebrow">Email</span><h3>Newsletter slot</h3><div class="amt"><span data-price="newsletterAd"></span><small>/issue</small></div><ul><li>One sponsor per weekly alerts issue</li><li>Logo, 50 words and a link</li><li>Sent to subscribers who follow these counties</li></ul><button class="btn green" data-buy="newsletterAd" data-label="Newsletter sponsorship">Book an issue</button></div>
+</div>
+
+<section>
+  <div class="two">
+    <div><span class="eyebrow">Who reads TownMingle</span><h2>A focused audience you can't buy on Facebook</h2>
+      <ul><li><b>Workers:</b> electricians, commissioning and facility techs, security staff, construction crews, many traveling in for months</li><li><b>Businesses:</b> subcontractors, staffing agencies, suppliers and local services looking for data center work</li><li><b>Neighbors &amp; officials:</b> residents and local leaders following projects in their county</li></ul></div>
+    <div><span class="eyebrow">Our standards</span><h2>Trust is the product</h2>
+      <ul><li>Sponsored content is always labeled</li><li>Sponsors never change the tracker or editorial content</li><li>Each project entry links to a public source</li><li>We decline ads that don't fit our audience</li></ul></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="band warm"><div class="two">
+    <div><span class="eyebrow">Talk to us</span><h2>Want a custom package?</h2><p>Bundles for staffing agencies, suppliers, hotels and developers doing community outreach. Tell us your goal and we'll suggest the best fit.</p></div>
+    <form id="adForm">
+      <label for="n">Name</label><input id="n" required>
+      <label for="co">Company</label><input id="co" required>
+      <label for="em">Email</label><input id="em" type="email" required>
+      <label for="g">What do you want to achieve?</label><select id="g"><option>Hire workers</option><option>Win subcontracting work</option><option>Fill rooms / rentals</option><option>Sell gear or equipment</option><option>Community outreach</option><option>Something else</option></select>
+      <label for="m">Message</label><textarea id="m" rows="3"></textarea>
+      <button class="btn">Send inquiry</button>
+    </form>
+  </div></div>
+</section>
+
+</main>
+<script src="/assets/config.js"></script>
+<script src="/data/data.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+
+document.getElementById('adForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+ TM.mail('Advertising inquiry: '+v('co'),['Name: '+v('n'),'Company: '+v('co'),'Email: '+v('em'),'Goal: '+v('g'),'','Message:',v('m')])});
+
+</script>
+</body>
+</html>

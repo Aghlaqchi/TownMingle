@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Center Contractor & Services Directory, Virginia | TownMingle</title>
+<meta name="description" content="Find security firms, electrical and mechanical subcontractors, staffing, worker housing, catering and equipment rental near Virginia data center sites.">
+<meta property="og:title" content="Data Center Contractor & Services Directory, Virginia | TownMingle">
+<meta property="og:description" content="Find security firms, electrical and mechanical subcontractors, staffing, worker housing, catering and equipment rental near Virginia data center sites.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="directory">
+<main class="wrap">
+
+<section style="padding-top:34px">
+  <span class="eyebrow">Contractor &amp; services directory</span>
+  <h1 style="font-size:clamp(36px,4.4vw,56px)">Local businesses serving the corridor</h1>
+  <p class="muted" style="max-width:720px;margin-top:10px">Security, trades, staffing, housing, food and equipment near Virginia's data center sites. Featured listings are paid placements, and they're always labeled.</p>
+</section>
+<div class="filters"><input type="search" id="q" placeholder="Search a business, service or county…" aria-label="Search directory"><select id="cat" aria-label="Category"></select></div>
+<div class="grid" id="list"></div>
+
+<section id="join">
+  <div class="section-head"><div><span class="eyebrow">Get listed</span><h2>Founding-member listings</h2><p>Founding prices stay locked in for as long as you keep your listing.</p></div></div>
+  <div class="grid">
+    <div class="card price"><span class="eyebrow">Basic</span><div class="amt">Free</div><ul><li>Name, category, service area</li><li>Phone and website</li><li>Reviewed before it goes live</li></ul><a class="btn line" href="#request">Request free listing</a></div>
+    <div class="card price best"><span class="eyebrow">Featured</span><div class="amt"><span data-price="featuredListing"></span><small>/month</small></div><ul><li>Shown above basic listings, with a Featured badge</li><li>Logo, photos and a description</li><li>Included once a month in the alerts email</li></ul><button class="btn" data-buy="featuredListing" data-label="Featured directory listing">Get featured</button></div>
+    <div class="card price"><span class="eyebrow">Category leader</span><div class="amt"><span data-price="categoryTop"></span><small>/month</small></div><ul><li>Top spot in your category, one business only</li><li>Everything in Featured</li><li>A link on matching gear and town pages</li></ul><button class="btn green" data-buy="categoryTop" data-label="Category leader placement">Claim your category</button></div>
+  </div>
+</section>
+
+<section id="request">
+  <div class="band"><div class="two">
+    <div><span class="eyebrow">Free listing request</span><h2>Tell us about your business</h2><p class="muted">We review every listing before it goes live. Featured and Category leader placements start once payment is confirmed.</p></div>
+    <form id="listForm">
+      <label for="b">Business name</label><input id="b" required>
+      <label for="c">Category</label><select id="c" required></select>
+      <label for="a">Service area (counties)</label><input id="a" required placeholder="e.g. Loudoun, Prince William">
+      <label for="w">Website or phone</label><input id="w" required>
+      <label for="e">Your email</label><input id="e" type="email" required>
+      <button class="btn">Request listing</button>
+    </form>
+  </div></div>
+</section>
+
+</main>
+<script src="/assets/config.js"></script>
+<script src="/data/data.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+
+const L0=window.TM_LISTINGS||[],CATS=window.TM_CATEGORIES;let q='',cat='';
+document.getElementById('cat').innerHTML='<option value="">All categories</option>'+CATS.map(c=>`<option>${TM.esc(c)}</option>`).join('');
+document.getElementById('c').innerHTML='<option value="">Choose one…</option>'+CATS.map(c=>`<option>${TM.esc(c)}</option>`).join('');
+function card(l){return `<article class="card">${l.featured?'<span class="sponsored">Featured</span>':''}<span class="eyebrow" style="display:block;margin-top:6px">${TM.esc(l.category)}</span>
+  <h3>${TM.esc(l.name)}</h3><div class="meta">Serves: ${TM.esc(l.area)}</div><p style="margin-top:8px">${TM.esc(l.blurb||'')}</p>
+  ${l.url?`<a class="link" href="${l.url}" target="_blank" rel="noopener">Website ↗</a>`:''} ${l.phone?`<span class="meta"> · ${TM.esc(l.phone)}</span>`:''}</article>`}
+function draw(){const r=L0.filter(l=>(!cat||l.category===cat)&&(!q||(l.name+l.category+l.area+(l.blurb||'')).toLowerCase().includes(q))).sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+  document.getElementById('list').innerHTML=r.length?r.map(card).join(''):
+   (cat?`<div class="empty" style="grid-column:1/-1"><h3>Be the first ${TM.esc(cat)} business here</h3><p>No listings in this category yet. The first business to join can claim the top spot.</p><a class="btn" href="#join">Claim this category</a></div>`
+       :CATS.map(c=>`<a class="card" href="#join"><span class="eyebrow">Open category</span><h3>${TM.esc(c)}</h3><p class="muted">Founding spots available.</p><span class="link">Claim a spot →</span></a>`).join(''))}
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();draw()});
+document.getElementById('cat').addEventListener('change',e=>{cat=e.target.value;draw()});draw();
+document.getElementById('listForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+  TM.mail('Directory listing request: '+v('b'),['Business: '+v('b'),'Category: '+v('c'),'Service area: '+v('a'),'Website/phone: '+v('w'),'Email: '+v('e')])});
+
+</script>
+</body>
+</html>

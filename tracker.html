@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virginia Data Center Project Tracker & Map | TownMingle</title>
+<meta name="description" content="A sourced map and list of Virginia data center projects, approvals, pauses and policy changes: Loudoun, Prince William, Culpeper, Louisa, Frederick and more.">
+<meta property="og:title" content="Virginia Data Center Project Tracker & Map | TownMingle">
+<meta property="og:description" content="A sourced map and list of Virginia data center projects, approvals, pauses and policy changes: Loudoun, Prince William, Culpeper, Louisa, Frederick and more.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body data-page="tracker">
+<main class="wrap">
+
+<section style="padding-top:34px">
+  <span class="eyebrow">Project tracker</span>
+  <h1 style="font-size:clamp(36px,4.4vw,56px)">Virginia data center projects</h1>
+  <p class="muted" style="max-width:720px;margin-top:10px">A hand-checked list of major projects and local policy decisions. Every entry links to its source. Map pins show approximate locations. Last checked: <b data-checked></b>.</p>
+</section>
+<div id="map" role="region" aria-label="Map of Virginia data center projects"></div>
+<section style="padding-top:26px">
+  <div class="chips" id="chips"></div>
+  <div class="filters"><input type="search" id="q" placeholder="Search a county, developer or project…" aria-label="Search projects"><select id="county" aria-label="County"></select></div>
+  <p class="small" id="count"></p>
+  <div class="grid" id="list"></div>
+</section>
+<section id="alerts">
+  <div class="band dark"><div class="two">
+    <div><span class="eyebrow">Alerts &amp; tips</span><h2>Follow a county. Send us a tip.</h2><p class="muted">Get weekly updates for the counties you choose. Know about a project we're missing? Tell us, and we'll check it and add it with a source.</p></div>
+    <form data-signup="tracker"><label for="aEmail">Email</label><input id="aEmail" type="email" required><label for="aCounty">Counties</label><input id="aCounty" data-field="Counties" placeholder="e.g. Loudoun, Culpeper"><label for="aTip">Tip or missing project (optional)</label><textarea id="aTip" data-field="Tip" rows="2"></textarea><button class="btn">Send</button></form>
+  </div></div>
+</section>
+
+</main>
+<script src="/assets/config.js"></script>
+<script src="/data/data.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+
+function projectCard(p){return `<article class="card">
+  <span class="pill ${TM.statusClass[p.status]}">${TM.esc(p.label)}</span>
+  <h3>${TM.esc(p.name)}</h3>
+  <div class="meta">${TM.esc(p.county)}${/county|statewide|city/i.test(p.county)?'':' County'}${p.developer&&p.developer!=='n/a'?' · '+TM.esc(p.developer):''} · Updated ${new Date(p.updated+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</div>
+  <p style="margin-top:10px">${TM.esc(p.summary)}</p>
+  <a class="link" href="${p.source}" target="_blank" rel="noopener">Source: ${TM.esc(p.sourceName)} ↗</a>
+</article>`}
+
+const P=window.TM_PROJECTS;let st='',q='',co='';
+const order=['','build','plan','pause','policy','dead'];
+document.getElementById('chips').innerHTML=order.map(s=>`<button class="chip${s===''?' on':''}" data-s="${s}">${s?TM.statusName[s]:'All'} (${s?P.filter(p=>p.status===s).length:P.length})</button>`).join('');
+const cs=[...new Set(P.map(p=>p.county))].sort();
+document.getElementById('county').innerHTML='<option value="">All counties</option>'+cs.map(c=>`<option>${TM.esc(c)}</option>`).join('');
+const colors={build:'#21433a',plan:'#b8862b',pause:'#b6533d',dead:'#8a877f',policy:'#4b5a94'};
+let map,layer;
+function list(){
+  const r=P.filter(p=>(!st||p.status===st)&&(!co||p.county===co)&&(!q||(p.name+p.county+p.developer+p.summary).toLowerCase().includes(q)))
+           .sort((a,b)=>b.updated.localeCompare(a.updated));
+  document.getElementById('count').textContent=r.length+' of '+P.length+' entries';
+  document.getElementById('list').innerHTML=r.length?r.map(projectCard).join(''):'<div class="empty">No entries match. Try another filter.</div>';
+  if(map){layer.clearLayers();r.forEach(p=>{L.circleMarker([p.lat,p.lng],{radius:9,color:'#fff',weight:2,fillColor:colors[p.status],fillOpacity:.95})
+    .bindPopup(`<b>${TM.esc(p.name)}</b><br>${TM.esc(p.label)} · ${TM.esc(p.county)}<br><a href="${p.source}" target="_blank" rel="noopener">Source ↗</a>`).addTo(layer)})}
+}
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st=b.dataset.s;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));list()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();list()});
+document.getElementById('county').addEventListener('change',e=>{co=e.target.value;list()});
+if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([38.2,-78.4],7);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  layer=L.layerGroup().addTo(map);}
+else{document.getElementById('map').style.display='none'}
+list();
+
+</script>
+</body>
+</html>

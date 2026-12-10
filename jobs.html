@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Center Jobs in Virginia | TownMingle</title>
+<meta name="description" content="Electrician, technician, security and construction jobs on Virginia data center projects, plus free training and apprenticeship resources.">
+<meta property="og:title" content="Data Center Jobs in Virginia | TownMingle">
+<meta property="og:description" content="Electrician, technician, security and construction jobs on Virginia data center projects, plus free training and apprenticeship resources.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="jobs">
+<main class="wrap">
+
+<section style="padding-top:34px">
+  <span class="eyebrow">Jobs</span>
+  <h1 style="font-size:clamp(36px,4.4vw,56px)">Work on Virginia's data center corridor</h1>
+  <p class="muted" style="max-width:720px;margin-top:10px">Job posts from employers building and running the corridor, plus free resources to get trained and certified.</p>
+</section>
+<div class="filters"><input type="search" id="q" placeholder="Search title, company or town…" aria-label="Search jobs"></div>
+<div class="grid" id="jobs"></div>
+
+<section>
+  <div class="section-head"><div><span class="eyebrow">Free resources</span><h2>Get trained, get hired</h2></div></div>
+  <div class="grid g4" id="res"></div>
+</section>
+
+<section id="post">
+  <div class="band warm"><div class="two">
+    <div><span class="eyebrow">For employers</span><h2>Hiring for a data center project?</h2><p>Your post stays up for 30 days, gets shared in the weekly alerts email, and appears in front of the crews already reading about these projects.</p>
+      <ul><li>One job post: <b data-price="jobPost"></b> for 30 days</li><li>5-post pack: <b data-price="jobPack"></b> to use within 6 months</li><li>Founding employers get a free featured upgrade</li></ul></div>
+    <form id="jobForm">
+      <label for="jt">Job title</label><input id="jt" required>
+      <label for="jc">Company</label><input id="jc" required>
+      <label for="jl">Location</label><input id="jl" required placeholder="e.g. Ashburn, VA">
+      <label for="ju">Link to apply</label><input id="ju" type="url" required placeholder="https://">
+      <label for="jp">Pay range (recommended)</label><input id="jp" placeholder="e.g. $38–48/hr">
+      <button class="btn">Submit job post</button>
+      <p class="small" style="margin-top:8px">We review each post before it goes live, and then send you a payment link.</p>
+      <button type="button" class="btn line sm" data-buy="jobPack" data-label="5 job post pack" style="margin-top:6px">Buy a 5-post pack</button>
+    </form>
+  </div></div>
+</section>
+
+</main>
+<script src="/assets/config.js"></script>
+<script src="/data/data.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+
+const J=window.TM_JOBS||[];
+function jobCard(j){return `<article class="card">${j.featured?'<span class="sponsored">Featured</span>':''}
+  <h3>${TM.esc(j.title)}</h3><div class="meta">${TM.esc(j.company)} · ${TM.esc(j.location)} · ${TM.esc(j.type||'')}</div>
+  ${j.pay?`<p style="margin-top:8px"><b>${TM.esc(j.pay)}</b></p>`:''}<a class="btn sm" href="${j.url}" target="_blank" rel="noopener">Apply ↗</a></article>`}
+function draw(q=''){const r=J.filter(j=>!q||(j.title+j.company+j.location).toLowerCase().includes(q)).sort((a,b)=>(b.featured-a.featured)||b.posted.localeCompare(a.posted));
+  document.getElementById('jobs').innerHTML=r.length?r.map(jobCard).join(''):`<div class="empty" style="grid-column:1/-1"><h3>The job board is opening</h3><p>Employers: be one of the first to post and get a free featured upgrade.</p><a class="btn" href="#post">Post a job</a></div>`}
+document.getElementById('q').addEventListener('input',e=>draw(e.target.value.toLowerCase().trim()));draw();
+document.getElementById('res').innerHTML=window.TM_RESOURCES.map(r=>`<a class="card" href="${r.url}" target="_blank" rel="noopener"><h3>${TM.esc(r.name)}</h3><p class="muted">${TM.esc(r.desc)}</p><span class="link">Visit ↗</span></a>`).join('');
+document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value;
+  TM.mail('Job post: '+v('jt')+' at '+v('jc'),['Title: '+v('jt'),'Company: '+v('jc'),'Location: '+v('jl'),'Apply link: '+v('ju'),'Pay: '+v('jp')])});
+
+</script>
+</body>
+</html>

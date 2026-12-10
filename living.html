@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Near Virginia Data Center Sites: Town Guides for Crews | TownMingle</title>
+<meta name="description" content="Town guides for workers who travel in for Virginia data center projects: where to stay, eat, and unwind near Ashburn, Manassas, Culpeper, Winchester and more.">
+<meta property="og:title" content="Living Near Virginia Data Center Sites: Town Guides for Crews | TownMingle">
+<meta property="og:description" content="Town guides for workers who travel in for Virginia data center projects: where to stay, eat, and unwind near Ashburn, Manassas, Culpeper, Winchester and more.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf7f0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body data-page="living">
+<main class="wrap">
+
+<section style="padding-top:34px">
+  <span class="eyebrow">Living near the sites</span>
+  <h1 style="font-size:clamp(36px,4.4vw,56px)">New to the corridor? Settle in fast.</h1>
+  <p class="muted" style="max-width:720px;margin-top:10px">Crews often travel in for builds that last months. These are the towns around Virginia's main data center clusters.</p>
+</section>
+<div class="grid" id="towns"></div>
+<section>
+  <div class="band"><div class="two">
+    <div><span class="eyebrow">Checklist</span><h2>Your first week near a site</h2>
+      <ul><li>Find housing within a short commute. Shifts start early and traffic near the clusters is heavy.</li><li>Ask extended-stay hotels about weekly and monthly rates. Furnished short-term rentals are another option.</li><li>Find the nearest urgent care and 24-hour pharmacy before you need them.</li><li>Confirm site badge and ID requirements with your employer before day one.</li><li>Map early-breakfast spots and grocery stores on your route.</li></ul></div>
+    <div><span class="eyebrow">Off the clock</span><h2>Make the most of the DMV</h2><p class="muted">Markets, music, trails and family days across DC, Northern Virginia and Maryland.</p><a class="btn" href="/events.html">See what's on</a>
+      <p class="small" style="margin-top:18px">Run worker housing, a hotel or a food truck near a site? <a class="link" href="/directory.html#join">Get listed</a>.</p></div>
+  </div></div>
+</section>
+
+</main>
+<script src="/assets/config.js"></script>
+<script src="/data/data.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+
+document.getElementById('towns').innerHTML=window.TM_TOWNS.map(t=>`<article class="card"><span class="eyebrow">${TM.esc(t.county)} County · near ${TM.esc(t.near)}</span><h3>${TM.esc(t.name)}</h3><p>${TM.esc(t.note)}</p>
+ <a class="link" href="https://www.google.com/maps/search/${encodeURIComponent('extended stay hotels '+t.name+' VA')}" target="_blank" rel="noopener">Hotels nearby ↗</a></article>`).join('');
+
+</script>
+</body>
+</html>
